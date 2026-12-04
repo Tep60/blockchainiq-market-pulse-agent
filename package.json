@@ -1,0 +1,41 @@
+{
+  "name": "blockchainiq-ai-sdk",
+  "version": "0.1.0",
+  "description": "Vercel AI SDK tools that buy Blockchain IQ market data over x402, with a Market Pulse briefing.",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/copy-fixtures.mjs",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "typecheck": "tsc --noEmit",
+    "inspect": "npm run build && node dist/examples/buy-brief.js",
+    "pulse": "npm run build && node dist/examples/market-pulse.js",
+    "agent": "npm run build && node dist/examples/agent.js"
+  },
+  "keywords": [
+    "x402",
+    "vercel-ai-sdk",
+    "blockchain-iq",
+    "usdc"
+  ],
+  "dependencies": {
+    "@x402/core": "2.32.0",
+    "@x402/evm": "2.32.0",
+    "@x402/fetch": "2.32.0",
+    "ai": "7.0.184",
+    "viem": "2.58.8",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "tsx": "^4.21.0",
+    "typescript": "5.9.3"
+  }
+}

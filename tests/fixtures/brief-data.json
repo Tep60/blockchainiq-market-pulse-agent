@@ -1,0 +1,61 @@
+{
+  "source": "Blockchain IQ",
+  "disclaimer": "Market data and analysis, not investment advice.",
+  "terms": "https://www.blockchainiq.co/terms",
+  "flagCount": 1,
+  "eventCount": 1,
+  "data": {
+    "asOf": "2026-10-10T07:10:24.000Z",
+    "coins": [
+      {
+        "coinId": "bitcoin",
+        "symbol": "btc",
+        "price": 82655,
+        "change24h": 0.21,
+        "change7d": -4.1,
+        "change30d": -8.7,
+        "marketCapRank": 1,
+        "priceSource": "biq"
+      },
+      {
+        "coinId": "ethereum",
+        "symbol": "eth",
+        "price": 2400,
+        "change24h": -1.8,
+        "change7d": -3.0,
+        "change30d": -10.0,
+        "marketCapRank": 2
+      },
+      {
+        "coinId": "solana",
+        "symbol": "sol",
+        "price": 150,
+        "change24h": 2.4,
+        "change7d": 1.1,
+        "change30d": -5.0,
+        "marketCapRank": 5
+      },
+      {
+        "coinId": "ripple",
+        "symbol": "xrp",
+        "price": 0.55,
+        "change24h": 0.0,
+        "change7d": 0.4,
+        "change30d": -2.0,
+        "marketCapRank": 4
+      }
+    ],
+    "events": [
+      {
+        "date": "2026-10-10",
+        "time": "08:30",
+        "title": "Producer Price Index (PPI)",
+        "category": "Macro",
+        "importance": 3
+      }
+    ],
+    "flags": [
+      "1 high-importance event in the next 48h: Producer Price Index (PPI) (2026-10-10 08:30 ET)"
+    ]
+  }
+}

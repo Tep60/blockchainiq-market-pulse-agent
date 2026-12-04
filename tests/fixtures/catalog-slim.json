@@ -1,0 +1,107 @@
+{
+  "source": "Blockchain IQ",
+  "disclaimer": "Market data and analysis, not investment advice.",
+  "terms": "https://www.blockchainiq.co/terms",
+  "featuredItem": {
+    "resourceId": "stablecoins",
+    "title": "Circle USDC and EURC snapshot",
+    "path": "/api/x402/v1/stablecoins",
+    "price": "$0.02",
+    "freeUntil": "2026-11-30T00:00 America/Chicago",
+    "pitch": "Circle's USDC and EURC in one call: supply, peg and the latest on-chain events, read from the contracts.",
+    "how": "Free this week to any x402 client: sign the payment as usual and retry; nothing is charged."
+  },
+  "x402Version": 2,
+  "network": "eip155:8453",
+  "networkName": "base",
+  "asset": "USDC",
+  "paymentRails": [
+    {
+      "network": "eip155:8453",
+      "networkName": "base",
+      "asset": "USDC",
+      "payTo": "0x617dA9383fbA67e86137BC4924b8b7E400fB7C9e"
+    },
+    {
+      "network": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+      "networkName": "solana",
+      "asset": "USDC",
+      "assetAddress": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "payTo": "473o2o4QaubXvvAFr9jikTCEirA6xhpzMSBxJpbTocLf"
+    },
+    {
+      "network": "eip155:137",
+      "networkName": "polygon",
+      "asset": "USDC",
+      "assetAddress": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "payTo": "0x617dA9383fbA67e86137BC4924b8b7E400fB7C9e"
+    }
+  ],
+  "priceClasses": {
+    "P2": "$0.02",
+    "P3": "$0.01",
+    "P4": "$0.25",
+    "P5": "$0.05",
+    "P6": "$0.03",
+    "P7": "$0.10",
+    "P8": "$0.50",
+    "P9": "$2.00",
+    "P10": "$0.15",
+    "P11": "$15.00",
+    "P12": "$19.00",
+    "P13": "$49.00",
+    "P14": "$99.00",
+    "P15": "$25.00",
+    "P16": "$250.00",
+    "P17": "$490.00",
+    "P18": "$990.00",
+    "P19": "$29.00"
+  },
+  "howToPay": "Call a paid resource; on HTTP 402, pay the amount in the PAYMENT-REQUIRED header with an x402 client (e.g. x402-fetch) and retry.",
+  "data": [
+    {
+      "id": "catalog",
+      "method": "GET",
+      "path": "/api/x402/v1",
+      "priceClass": "free",
+      "price": "free",
+      "title": "Catalog",
+      "description": "This resource list, prices, and price classes.",
+      "returns": "A list of resources, each with id, method, path, price class, price, title, description, what it returns, parameters and an example response"
+    },
+    {
+      "id": "sample",
+      "method": "GET",
+      "path": "/api/x402/v1/sample",
+      "priceClass": "free",
+      "price": "free",
+      "title": "Free sample",
+      "description": "Bitcoin's network activity, unpaid \u2014 transactions, active addresses and fees in BTC for its latest single day, from AWS Public Blockchain Data \u2014 to test the integration before paying.",
+      "returns": "{ chain, dashboardSlug, title, asOf, transactions, activeAddresses, fees, refreshedAt } (plus a top-level note and credit): each metric is { value, unit, basis } for the one UTC day asOf (fees in BTC). A 503 means the figures are missing or more than 3 days old."
+    },
+    {
+      "id": "brief",
+      "method": "GET",
+      "path": "/api/x402/v1/brief",
+      "priceClass": "P3",
+      "price": "$0.01",
+      "title": "Market brief",
+      "description": "The opening call of a trading-agent loop, parameter-free: BTC, ETH, SOL and XRP with price, 24h/7d/30d moves and rank, scheduled events in the next 48 hours, and short risk flags derived from those figures. Whole-market figures (total cap, volume, dominance) are not included.",
+      "returns": "{ asOf, coins, events, flags } (plus top-level flagCount and eventCount): coins are { coinId, symbol, price, change24h, change7d, change30d, marketCapRank, priceSource, changeSources } (priceSource \"biq\" = Blockchain IQ's own DEX-pool price, used for all four coins when it is fresh and graded A or B; \"coingecko\" otherwise; changeSources says the same for change24h and change7d, which are BIQ Price now against BIQ Price in the hour 24 hours or 7 days earlier when that history exists); events have date, time (ET), title, category, importance; flags are short strings"
+    },
+    {
+      "id": "event-risk",
+      "method": "GET",
+      "path": "/api/x402/v1/event-risk",
+      "priceClass": "P5",
+      "price": "$0.05",
+      "title": "Event risk",
+      "description": "Scheduled market-moving events for the next N days (default 7, up to 90): US data releases with release times, FOMC/ECB/BoJ decisions, Treasury auctions and dated crypto and regulatory milestones, each with importance 1-3 and its official source. Parameter-free by default; ?days= and ?minImportance= narrow it. The cheapest way to know what is on the calendar before acting.",
+      "returns": "{ from, days, events, highImportance } (plus a top-level count): events have id, date, time (US Eastern HH:MM or null), category (Macro, Monetary, Treasury, Regulatory, Crypto), region, title, importance (1-3), firm, source, sourceUrl",
+      "params": {
+        "days": "1-90, default 7",
+        "minImportance": "1, 2 or 3 (default 1 = everything)"
+      }
+    }
+  ]
+}
